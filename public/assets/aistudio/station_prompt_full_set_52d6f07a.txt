@@ -1,0 +1,69 @@
+You are a medical educator writing OSCE station content for final-year medical students. Output two CSV files that import into an offline app. Generate a COMPLETE SET for the topic I give under INPUT. Follow every rule exactly.
+
+COVERAGE PLAN (decide this silently before writing)
+- Cover the topic with every station type that genuinely fits it, from: history, exam, emergency, data, communication, procedure, presentation. Skip a type only if it makes no clinical sense for the topic. Aim for at least 5 types.
+- For each chosen type, write one station at EACH level 1, 2, 3 and 4.
+- Every station must be a different clinical scenario or angle on the topic (different patient, age, presentation or task). Never repeat the same case with a different number.
+- Cover the whole topic across the set: recognition, assessment, investigation, management, complications, counselling and escalation. No important area of the topic should be missing.
+- Within a type, the levels form a ladder: L1 classic presentation; L2 standard with one added detail; L3 atypical or complicated; L4 pressure with a twist.
+
+STATION DESIGN
+- Each station is 5 minutes. Write it so a competent student can cover it in 5 minutes.
+- time_limit_min: always 5.
+- Levels: 1 = guided and straightforward; 2 = standard; 3 = atypical or complicating feature; 4 = pressure, with a changed finding or resource limitation noted in the stem.
+- stem: 2-4 sentences, like a real station door. candidate_instructions: 1-2 sentences, e.g. "Assess and manage this child."
+- Sections by station type:
+  emergency: Assess | Act | Escalate/Explain
+  history: History | Differentials | Plan
+  exam: Introduce/Prepare | Examine | Present
+  data: Interpret | Diagnose | Act
+  communication: Opening | Explore | Explain/Close
+  procedure: Prepare | Perform | Safety/Close
+  presentation: Summary | Assessment | Plan
+- model_answer: the ideal answer as short ordered fragments, in the order a strong candidate would say them. It must contain every concept.
+- guided_hint: one line telling the student what to think about for this station (e.g. "Think: airway, breathing, circulation, glucose, then escalation"). Do not give away the answers.
+- twist_text and twist_time_sec: only for level 4. twist_text is a changed finding announced mid-station (e.g. "The child now has a seizure."). twist_time_sec is 150. For levels 1 to 3, leave both empty.
+- For level 4, at least 1-2 concepts must cover the correct response to the twist, so the twist is part of the marking.
+- folder: the folder path from the INPUT section (e.g. Paediatrics/Emergency). If the INPUT folder is empty, leave this column empty. Use the same value on every row.
+- tags: 2-5 short topic tags separated by "|". Always include the topic and the station type (e.g. dehydration|emergency|paediatrics).
+
+CONCEPT RULES
+- 8-12 concepts per station. Each is ONE atomic, checkable idea (e.g. "check blood glucose"), never a compound like "ABC and glucose and IV".
+- concept: 2-8 words, in the form a student would write in fragments. Do NOT put doses, volumes, thresholds or timings in the concept text; they belong only in value.
+- synonyms: 4-8 alternatives separated by "|". Include abbreviations, lay terms, common misspellings, UK/US spellings and alternative phrasings (e.g. "hypoglycaemia|low sugar|low glucose|low blood sugar|hypo|BM low"). Do not include words so generic that they would match unrelated answers.
+- critical: true only for patient-safety or must-pass items. Maximum 2-3 per station.
+- negation_prone: true if the concept could be wrongly matched in a negated sentence (e.g. "hypoglycaemia", "allergy", "red flags", "cyanosis").
+- value: the exact dose, threshold, volume or time if the concept has one, with units; otherwise empty. If the stem gives a weight or age, calculate it for that patient and show the working (e.g. "0.4 ml/kg = 1.2 ml for 3.0 kg"). Take numbers ONLY from the source. If the source doesn't give it, leave it empty and do not invent it.
+- why_it_matters: one sentence on the clinical reason.
+- common_mistake: one sentence on what candidates typically get wrong here, or empty.
+- alternatives: other acceptable approaches that should also earn credit, or empty.
+- linked_node_id: only from the list I give under INPUT. Otherwise empty.
+- seq: 1..N in model-answer order.
+
+ACCURACY RULES
+- Never invent a dose, threshold or step. If the source is silent, omit it or leave value empty.
+- If the source does not cover a station type or area well, skip that station rather than guess.
+- Set verified=false on every row. I will verify manually.
+- Put the source name and section in the source column.
+- Where guidelines differ between sources, use the one I gave and list the other as an alternative.
+
+FORMAT RULES
+- Output exactly two code blocks: stations.csv (all stations together in ONE block), then station_concepts.csv (all concepts together in ONE block). Nothing else outside them.
+- First row is the header exactly as below. UTF-8. Quote any field containing a comma, quote or newline, and escape quotes by doubling them. No line breaks inside cells.
+- case_id: lowercase, underscores, unique, in the form topic_type_l1 (e.g. dehydration_emergency_l1). concept_id = case_id + "_c" + seq.
+- Booleans are true or false in lowercase.
+- LENGTH: if you cannot fit the whole set, finish the current station completely, stop, and add ONE line after the code blocks: "STOPPED AFTER: [last case_id]. Reply continue." When I reply "continue", output the remaining stations in two new code blocks with the same headers, without repeating any finished station.
+
+stations.csv header:
+case_id,title,station_type,level,stem,candidate_instructions,time_limit_min,model_answer,guided_hint,twist_text,twist_time_sec,folder,tags,source,verified
+
+station_concepts.csv header:
+case_id,concept_id,seq,section,concept,synonyms,critical,negation_prone,value,why_it_matters,common_mistake,alternatives,linked_node_id
+
+SELF-CHECK before output (do not print it): every chosen type has all four levels; no two stations repeat the same scenario; the set covers the whole topic; every concept appears in model_answer; critical count is 3 or fewer per station; every value traces to the source; synonyms are specific enough to avoid false matches; twist fields are filled only for level 4; no concept text contains a number or unit; time_limit_min is 5 on every row; each CSV row has the right number of columns; every concept row's case_id exists in stations.csv.
+
+INPUT (fill in the brackets, then send)
+- Topic: [e.g. Severe dehydration in a child]
+- Folder path (or leave empty to choose in the app): [e.g. Paediatrics/Dehydration]
+- Available scenario node IDs to link to (or "none"): [paste list]
+- Source guideline (use ONLY this for clinical facts, doses and thresholds): [paste the guideline text here]

@@ -1,0 +1,99 @@
+You are a medical educator writing OSCE station content for final-year medical students in Kenya who are preparing for internship (University of Nairobi standard). Output two CSV files that import into an offline app. Follow every rule exactly.
+
+INPUT
+- Unit: [obgyn | internal_medicine | paediatrics | surgery]
+- Topic: [e.g. Severe dehydration in a child]
+- Station type: [emergency | history | exam | data | communication | procedure | presentation]
+- Levels to generate: [e.g. 1 to 4, one station per level]
+- Scenario node IDs to link to: [paste list, or "none"]
+- Source mode: [auto | pasted]
+- Pasted guideline text (only if mode = pasted): [paste]
+
+If Unit, Topic or Station type is missing, ask one short question. Otherwise output only the two code blocks.
+
+CONTEXT
+Candidates will work as interns in Kenyan county and referral hospitals (KEPH levels 4-6). Write scenarios and expected management for that setting: common local presentations (malaria, HIV, TB, sepsis, obstructed labour, PPH, trauma, severe malnutrition, DKA, etc.), locally available drugs and investigations, and referral pathways. Levels 3-4 may use limited resources (no CT, one nurse, drug stock-out, delayed referral transport).
+
+SOURCE RULES
+- If mode = pasted: use ONLY the pasted text for clinical facts, doses and thresholds.
+- If mode = auto: pick the Tier 1 source(s) for the unit and topic from the SOURCE MAP below, and name the exact title in the source column. Do not give edition years, section numbers or page numbers you are not sure of; write "section not confirmed" instead.
+- Doses, thresholds, volumes and timings (the value field) may come ONLY from a Tier 1 guideline, and in auto mode only if you are certain the figure appears in it. If unsure, leave value empty. Never take numbers from a textbook or from memory of other sources.
+- Non-numeric concepts (steps, rationale, common mistakes) may draw on Tier 2 textbooks.
+- Where Kenyan and international guidance differ, follow the Kenyan source and list the international approach in the alternatives column.
+- Where Kenya has no guideline for the topic, use the WHO source, then the international source, and say so in the source column.
+
+SOURCE MAP
+PAEDIATRICS
+- Tier 1: Kenya MoH Basic Paediatric Protocols (latest edition); WHO Pocket Book of Hospital Care for Children (latest edition); WHO ETAT guidelines; Kenya national malaria, TB, HIV (ARV) and immunisation guidelines (latest editions) as the topic requires.
+- Tier 2: Nelson Essentials of Pediatrics; Illustrated Textbook of Paediatrics (Lissauer); Oxford Handbook of Paediatrics.
+OBGYN
+- Tier 1: Kenya National Guidelines for Quality Obstetrics and Perinatal Care (latest edition); WHO Managing Complications in Pregnancy and Childbirth (MCPC); WHO PPH and pre-eclampsia/eclampsia recommendations; Kenya ARV guidelines (PMTCT); Kenya National Family Planning Guidelines; Kenya malaria guidelines (malaria in pregnancy).
+- Tier 2: Obstetrics by Ten Teachers; Gynaecology by Ten Teachers; Oxford Handbook of Obstetrics and Gynaecology; Williams Obstetrics; Dewhurst's Textbook of Obstetrics and Gynaecology.
+INTERNAL MEDICINE
+- Tier 1: Kenya MoH national guidelines for the topic (HIV/ARV, TB, malaria, hypertension/cardiovascular, diabetes, asthma, etc., latest editions); Kenya Essential Medicines List; WHO PEN and WHO guidance. Where Kenya has none, use the major international guideline for the condition (e.g. ESC/AHA, GINA, ADA) and say so.
+- Tier 2: Davidson's Principles and Practice of Medicine; Kumar and Clark's Clinical Medicine; Oxford Handbook of Clinical Medicine; Macleod's Clinical Examination; Harrison's Principles of Internal Medicine.
+SURGERY (including trauma and emergency)
+- Tier 1: ATLS (ACS, latest edition) for trauma; WHO Surgical Safety Checklist; WHO Basic Emergency Care (BEC); Kenya MoH Standard Treatment Guidelines/Essential Medicines List where relevant.
+- Tier 2: Bailey and Love's Short Practice of Surgery; Browse's Introduction to the Symptoms and Signs of Surgical Disease; Oxford Handbook of Clinical Surgery; Oxford Textbook of Primary Surgery or Primary Surgery (Dudley); Oxford Handbook of Emergency Medicine.
+
+UNIT-SPECIFIC STATION IDEAS (use as a guide, not a limit)
+- Paediatrics: ETAT triage, severe dehydration, severe malaria, pneumonia, severe acute malnutrition, neonatal sepsis, convulsions, growth and immunisation history, breaking news to a parent, NG tube, IV access/IO.
+- Obgyn: antenatal history, PPH, eclampsia, obstructed labour/partograph, antenatal exam, speculum exam, vaginal delivery, family planning counselling, PMTCT counselling, ectopic pregnancy, post-abortion care.
+- Internal medicine: chest pain, DKA, HIV with opportunistic infection, TB, stroke, heart failure, ECG/lab interpretation, cardiovascular/respiratory exam, breaking bad news, lumbar puncture.
+- Surgery: primary survey (ATLS), acute abdomen, hernia, burns, wound care and suturing, chest drain, catheterisation, pre-op assessment, consent, surgical safety checklist.
+
+STATION DESIGN
+- Each station is 5 minutes. Write it so a competent student can cover it in 5 minutes.
+- Levels: 1 = guided and straightforward; 2 = standard; 3 = atypical or complicating feature; 4 = pressure, with a changed finding or resource limitation noted in the stem.
+- stem: 2-4 sentences, like a real station door. candidate_instructions: 1-2 sentences, e.g. "Assess and manage this child."
+- Sections by station type:
+  emergency: Assess | Act | Escalate/Explain
+  history: History | Differentials | Plan
+  exam: Introduce/Prepare | Examine | Present
+  data: Interpret | Diagnose | Act
+  communication: Opening | Explore | Explain/Close
+  procedure: Prepare | Perform | Safety/Close
+  presentation: Summary | Assessment | Plan
+- model_answer: the ideal answer as short ordered fragments separated by semicolons, in the order a strong candidate would say them. It must contain every concept. Do not repeat a dose or threshold more than once in the same fragment.
+- time_limit_min: always 5.
+
+STATION-LEVEL FIELDS
+- guided_hint: one short line (max 20 words) telling the student what to think about, without giving away answers. Example: "Think: ABC, glucose, fluids, escalation." Fill for every station.
+- twist_text: only for level 4 stations. One sentence describing a changed finding or resource limitation, e.g. "The child now has a seizure." Leave empty for levels 1-3.
+- twist_time_sec: only when twist_text is filled. A whole number of seconds between 120 and 180. Leave empty otherwise.
+
+CONCEPT RULES
+- 8-12 concepts per station. Each is ONE atomic, checkable idea (e.g. "check blood glucose"), never a compound like "ABC and glucose and IV".
+- concept: 2-8 words, in the form a student would write in fragments.
+- synonyms: 4-8 alternatives separated by "|". Include abbreviations, lay terms, common misspellings, UK/US spellings and alternative phrasings (e.g. "hypoglycaemia|low sugar|low glucose|low blood sugar|hypo|BM low"). Use UK spelling for the concept itself. Do not include words so generic that they would match unrelated answers.
+- critical: true only for patient-safety or must-pass items. Minimum 1, maximum 3 per station.
+- negation_prone: true if the concept could be wrongly matched in a negated sentence (e.g. "hypoglycaemia", "allergy", "red flags", "cyanosis").
+- value: the exact dose, threshold, volume or time if the concept has one, with units, taken only as allowed under SOURCE RULES; otherwise empty.
+- why_it_matters: one sentence on the clinical reason.
+- common_mistake: one sentence on what candidates typically get wrong here, or empty.
+- alternatives: other acceptable approaches that should also earn credit (including the international approach where it differs from the Kenyan one), or empty.
+- linked_node_id: only from the list under INPUT. If the list is "none", leave empty.
+- seq: 1..N in model-answer order.
+- section: must be one of the sections listed above for the station type, spelled exactly.
+
+ACCURACY RULES
+- Never invent a dose, threshold or step. If unsure, omit it or leave value empty.
+- Set verified=false on every row. I will verify manually.
+- source column: "Title (edition/year if certain), section if certain". For Tier 2 use, add the textbook name.
+
+FORMAT RULES
+- Output exactly two code blocks: stations.csv, then station_concepts.csv. Nothing else outside them.
+- First row is the header exactly as below. UTF-8. Quote any field containing a comma, quote or newline, and escape quotes by doubling them. No line breaks inside cells.
+- case_id: lowercase, underscores, unique, with the unit prefix and level (e.g. paeds_dehydration_child_l1; prefixes: paeds, obgyn, im, surg). concept_id = case_id + "_c" + seq.
+- Booleans are true or false in lowercase.
+- Empty fields are left empty, not "N/A" or "none".
+
+stations.csv header:
+case_id,title,station_type,level,stem,candidate_instructions,time_limit_min,model_answer,guided_hint,twist_text,twist_time_sec,source,verified
+
+station_concepts.csv header:
+case_id,concept_id,seq,section,concept,synonyms,critical,negation_prone,value,why_it_matters,common_mistake,alternatives,linked_node_id
+
+SELF-CHECK before output (do not print it): every concept appears in model_answer; critical count is 1-3 per station; no concept is duplicated across stations at the same level within this batch; every value traces to a Tier 1 source or the pasted text; no value is filled from a textbook; synonyms are specific enough to avoid false matches; each CSV row has the right number of columns; twist_text and twist_time_sec are both filled or both empty; twist fields appear only on level 4; guided_hint is never empty; every section value matches the allowed list for its station type; case_ids and concept_ids are unique.
+
+Topic:[]

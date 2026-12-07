@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle outer orbital filigree arc -->
+    <path
+        android:fillAlpha="0.65"
+        android:pathData="M25.8,56.2 C23.5,43.0 30.2,29.8 42.4,24.8 C51.6,21.0 62.2,22.2 70.0,27.8 C62.0,23.8 52.0,23.2 43.4,26.8 C32.2,31.5 26.0,43.5 27.6,55.8 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="25"
+                android:startY="56"
+                android:endX="70"
+                android:endY="24"
+                android:type="linear">
+                <item android:color="#F9A8D4" android:offset="0.0" />
+                <item android:color="#00F9A8D4" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Main sculpted Forged Q Ring -->
+    <path
+        android:fillType="evenOdd"
+        android:pathData="M52.50,28.30 C65.31,28.30 75.70,38.69 75.70,51.50 C75.70,64.31 65.31,74.70 52.50,74.70 C39.69,74.70 29.30,64.31 29.30,51.50 C29.30,38.69 39.69,28.30 52.50,28.30 Z M52.50,39.30 C45.76,39.30 40.30,44.76 40.30,51.50 C40.30,58.24 45.76,63.70 52.50,63.70 C59.24,63.70 64.70,58.24 64.70,51.50 C64.70,44.76 59.24,39.30 52.50,39.30 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="30"
+                android:startY="28"
+                android:endX="75"
+                android:endY="75"
+                android:type="linear">
+                <item android:color="#FF5C93" android:offset="0.0" />
+                <item android:color="#E91E63" android:offset="0.52" />
+                <item android:color="#8B3DFF" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Upper-left glass specular bevel -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.30"
+        android:pathData="M32.4,59.8 C28.8,49.5 31.8,37.8 40.5,31.6 C47.5,26.6 56.8,26.4 64.2,30.6 C55.6,28.5 46.8,30.2 40.6,35.6 C34.2,41.2 31.6,50.2 33.8,58.6 Z" />
+
+    <!-- Calligraphic forge-quill tail (base jewel tone) -->
+    <path android:pathData="M52.2,54.8 C59.4,55.2 68.5,62.4 81.2,79.8 C67.4,78.4 56.2,71.2 46.8,59.8 C48.4,57.4 50.2,55.8 52.2,54.8 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="47"
+                android:startY="55"
+                android:endX="81"
+                android:endY="80"
+                android:type="linear">
+                <item android:color="#E91E63" android:offset="0.0" />
+                <item android:color="#8B3DFF" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Luminous upper facet of the forge-quill blade -->
+    <path android:pathData="M52.2,54.8 C59.4,55.2 68.5,62.4 81.2,79.8 C69.2,71.8 58.6,64.2 49.4,57.4 C50.3,56.2 51.2,55.4 52.2,54.8 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="50"
+                android:startY="55"
+                android:endX="81"
+                android:endY="80"
+                android:type="linear">
+                <item android:color="#FFE082" android:offset="0.0" />
+                <item android:color="#FF80AB" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 4-point North Star spark + micro glint -->
+    <path android:pathData="M75.2,24.4 Q76.2,30.0 81.8,31.0 Q76.2,32.0 75.2,37.6 Q74.2,32.0 68.6,31.0 Q74.2,30.0 75.2,24.4 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="75"
+                android:startY="24"
+                android:endX="75"
+                android:endY="38"
+                android:type="linear">
+                <item android:color="#FFE082" android:offset="0.0" />
+                <item android:color="#FF80AB" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#FFE082"
+        android:fillAlpha="0.90"
+        android:pathData="M80.80,23.65 C81.55,23.65 82.15,24.25 82.15,25.00 C82.15,25.75 81.55,26.35 80.80,26.35 C80.05,26.35 79.45,25.75 79.45,25.00 C79.45,24.25 80.05,23.65 80.80,23.65 Z" />
+</vector>

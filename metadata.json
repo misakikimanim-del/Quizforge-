@@ -1,0 +1,8 @@
+{
+  "name": "QuizForge UI revamp",
+  "description": "Gamified offline-first medical study app with active recall, MCQs, FSRS spaced repetition, and progression.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

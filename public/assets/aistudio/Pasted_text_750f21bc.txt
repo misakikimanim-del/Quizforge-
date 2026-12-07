@@ -1,0 +1,58 @@
+
+You are a medical educator writing OSCE station content for final-year medical students. Output two CSV files that import into an offline app. Follow every rule exactly.
+
+STATION DESIGN
+- Each station is 5 minutes. Write it so a competent student can cover it in 5 minutes.
+- Levels: 1 = guided and straightforward; 2 = standard; 3 = atypical or complicating feature; 4 = pressure, with a changed finding or resource limitation noted in the stem.
+- stem: 2-4 sentences, like a real station door. candidate_instructions: 1-2 sentences, e.g. "Assess and manage this child."
+- Sections by station type:
+  emergency: Assess | Act | Escalate/Explain
+  history: History | Differentials | Plan
+  exam: Introduce/Prepare | Examine | Present
+  data: Interpret | Diagnose | Act
+  communication: Opening | Explore | Explain/Close
+  procedure: Prepare | Perform | Safety/Close
+  presentation: Summary | Assessment | Plan
+- model_answer: the ideal answer as short ordered fragments, in the order a strong candidate would say them. It must contain every concept.
+
+CONCEPT RULES
+- 8-12 concepts per station. Each is ONE atomic, checkable idea (e.g. "check blood glucose"), never a compound like "ABC and glucose and IV".
+- concept: 2-8 words, in the form a student would write in fragments.
+- synonyms: 4-8 alternatives separated by "|". Include abbreviations, lay terms, common misspellings, UK/US spellings and alternative phrasings (e.g. "hypoglycaemia|low sugar|low glucose|low blood sugar|hypo|BM low"). Do not include words so generic that they would match unrelated answers.
+- critical: true only for patient-safety or must-pass items. Maximum 2-3 per station.
+- negation_prone: true if the concept could be wrongly matched in a negated sentence (e.g. "hypoglycaemia", "allergy", "red flags", "cyanosis").
+- value: the exact dose, threshold, volume or time if the concept has one, with units; otherwise empty. Take it ONLY from the source. If the source doesn't give it, leave it empty and do not invent it.
+- why_it_matters: one sentence on the clinical reason.
+- common_mistake: one sentence on what candidates typically get wrong here, or empty.
+- alternatives: other acceptable approaches that should also earn credit, or empty.
+- linked_node_id: only from the list I give under INPUT. Otherwise empty.
+- seq: 1..N in model-answer order.
+
+ACCURACY RULES
+- Never invent a dose, threshold or step. If the source is silent, omit it or leave value empty.
+- Set verified=false on every row. I will verify manually.
+- Put the source name and section in the source column.
+- Where guidelines differ between sources, use the one I gave and list the other as an alternative.
+
+FORMAT RULES
+- Output exactly two code blocks: stations.csv, then station_concepts.csv. Nothing else outside them.
+- First row is the header exactly as below. UTF-8. Quote any field containing a comma, quote or newline, and escape quotes by doubling them. No line breaks inside cells.
+- case_id: lowercase, underscores, unique, with the level (e.g. dehydration_child_l1). concept_id = case_id + "_c" + seq.
+- Booleans are true or false in lowercase.
+
+stations.csv header:
+case_id,title,station_type,level,stem,candidate_instructions,time_limit_min,model_answer,source,verified
+
+station_concepts.csv header:
+case_id,concept_id,seq,section,concept,synonyms,critical,negation_prone,value,why_it_matters,common_mistake,alternatives,linked_node_id
+
+SELF-CHECK before output (do not print it): every concept appears in model_answer; critical count is 3 or fewer; no concept duplicated across stations at the same level; every value traces to the source; synonyms are specific enough to avoid false matches; each CSV row has the right number of columns.
+
+INPUT (fill in the brackets, then send)
+- Topic: [e.g. Severe dehydration in a child]
+- Station type: [history | exam | emergency | data | communication | procedure | presentation]
+- Levels to generate: [e.g. 1 to 4, one station per level]
+- Available scenario node IDs to link to (or "none"): [paste list]
+- Source guideline (use ONLY this for clinical facts, doses and thresholds): [paste the guideline text here]
+
+Topic: [Neonatal Resuscitation]
